@@ -1074,10 +1074,12 @@ var POSTER_DATA = {
 // Where each poster in POSTER_DATA above came from, and the staging area for
 // ones not embedded yet. Entries added by the weekly ingest arrive without a
 // poster — this records the source URL at ingest time so embedding them later
-// is a fetch, not a re-research. Two of the current gaps (salon-de-nabi,
-// love-oclock) are not indexed on MyDramaList yet and have no URL to record.
+// is a fetch, not a re-research. Every tracked title has a record now;
+// what a missing URL means today is that the title has no artwork yet,
+// and MyDramaList is serving its grey "poster not released yet" stub —
+// which tools/find-placeholders.js rejects rather than record.
 //
-// Nothing reads this at runtime today. To test whether hotlinking works now
+// posterMarkup reads this as its fallback when POSTER_DATA has no blob. To test whether hotlinking works now
 // that the app is served from Pages rather than a Claude Artifact (the CSP
 // that forced base64 embedding was the Artifact sandbox — see MASTER_SPEC
 // Section 14), change the POSTER_DATA lookup in posterMarkup() to:
@@ -1087,7 +1089,6 @@ var POSTER_DATA = {
 // so revert rather than leaving it half-working.
 var POSTER_SOURCE = {
   "all-of-us-are-dead-2": "https://i.mydramalist.com/wpkRN_4c.jpg?v=1",
-  "salon-de-nabi": "https://i.mydramalist.com/YYJ3jo_4c.jpg?v=1",
   "the-second-signal": "https://i.mydramalist.com/DyyBmr_4c.jpg?v=1",
   "love-other-than-yours": "https://i.mydramalist.com/O8ZYrQ_4c.jpg?v=1",
   "the-perfect-lie": "https://i.mydramalist.com/Pex0z8_4c.jpg?v=1",
@@ -1351,7 +1352,6 @@ var POSTER_SOURCE = {
     { id: "doctor-x-white-mafia", title: "Doctor X: Mafia in White", titleKr: "닥터X:하얀 마피아의 시대", network: "SBS", totalEps: 12, dateLabel: "Oct 9, 2026", sortDate: d(2026, 10, 9), airLabel: "Fri / Sat", synopsis: "A freelance surgeon with unmatched hands and no patience for hospital politics is placed inside a university hospital whose real disease is the cartel of doctors running it.", leads: ["Kim Ji-won", "Lee Jung-eun"], secondLeads: ["Son Hyun-joo", "Kim Woo-suk"], writer: "Pyeon Seong-geun", director: "Lee Jung-rim", themeIndex: 1 },
     { id: "100-days-of-deception", title: "100 Days of Deception", titleKr: "100일의 거짓말", network: "tvN", totalEps: 16, dateLabel: "Oct 10, 2026", sortDate: d(2026, 10, 10), airLabel: "Sat / Sun", synopsis: "A street-smart pickpocket is recruited into Korea's independence movement to spy on the Japanese colonial government from the inside, and the con turns dangerous once she starts falling for the elite interpreter she's supposed to be fooling.", leads: ["Kim Yoo-jung", "Jinyoung"], secondLeads: ["Kim Hyun-joo", "Jin Seon-kyu", "Lee Moo-saeng"], writer: "Ryu Bo-ri", director: "Yoo In-shik", themeIndex: 2 },
     { id: "made-in-korea-2", title: "Made in Korea 2", titleKr: "메이드 인 코리아 2", network: "Disney+", totalEps: 6, dateLabel: "Sep 9, 2026", sortDate: d(2026, 9, 9), airLabel: "Wed", epsPerDrop: 2, firstDrop: 2, synopsis: "The ambition that built an empire now has a prosecutor closing in on it, and the young man standing between the two of them has to decide which one he answers to.", leads: ["Hyun Bin", "Jung Woo-sung"], secondLeads: ["Woo Do-hwan", "Seo Eun-soo", "Won Ji-ahn", "Jo Yeo-jung", "Jung Sung-il"], writer: "Park Eun-kyo", director: "Woo Min-ho", themeIndex: 3 },
-    { id: "salon-de-nabi", title: "Salon de Nabi", titleKr: "날아올라라 나비", network: "JTBC", totalEps: 16, dateLabel: "Sep 19, 2026", sortDate: d(2026, 9, 19), airLabel: "Weekly", synopsis: "At a neighborhood hair salon, the stylists work out their own tangled lives alongside the customers they send back out transformed.", leads: ["Kim Hyang-gi", "Choi Daniel"], secondLeads: ["Oh Yoon-ah", "Shim Eun-woo"], writer: "Park Yeon-sun", director: "Kim Da-ye, Kim Bo-kyung", themeIndex: 4 },
     { id: "dive-into-you", title: "Dive into You", titleKr: "너에게 다이브", network: "Channel A", totalEps: 12, dateLabel: "Sep 26, 2026", sortDate: d(2026, 9, 26), airLabel: "Sat / Sun", synopsis: "An actress and her twin brother wake up in each other's bodies, and the only way back runs through the day one of them wasn't supposed to survive.", leads: ["Bona", "Park Seo-ham"], secondLeads: ["Moon Seung-yoo", "Jang Se-hyuk"], writer: "Kim Bo-geum, Lee On", director: "So Jae-hyun", themeIndex: 5 },
     { id: "mission-mompossible", title: "Mission: Mompossible", titleKr: "엄마가 미쳤어요", network: "KBS1", totalEps: 120, dateLabel: "Sep 28, 2026", sortDate: d(2026, 9, 28), airLabel: "Weekdays", synopsis: "", leads: ["Jung Min-ah", "Dong Ha"], secondLeads: ["Kim Hee-jung", "Kang Kyung-hun"], writer: "Na Seung-hyun", director: "Sung Joon-hae", themeIndex: 0 },
     { id: "love-doctor", title: "Between Steps", titleKr: "연애박사", network: "ENA", totalEps: 12, dateLabel: "Oct 5, 2026", sortDate: d(2026, 10, 5), airLabel: "Mon / Tue", synopsis: "A former athlete adjusting to life with robotic prosthetics finds an unlikely doctor who treats the whole person, not just the injury.", leads: ["Choo Young-woo", "Kim So-hyun"], secondLeads: ["Kim Min-seok", "Seo Jung-yeon", "Park Hyuk-kwon", "Shim Hye-jin"], writer: "Min Hyo-jung", director: "Ahn Pan-seok", themeIndex: 5 },

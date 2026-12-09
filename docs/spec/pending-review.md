@@ -4,7 +4,7 @@ Things the weekly ingest found but will not commit on its own: **new catalog ent
 
 The weekly run rewrites this file: it adds what it finds and removes what has been accepted. To accept an item, say so in the KALENDAR session and it gets committed to the catalog and struck from here.
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-09
 
 ---
 
@@ -42,8 +42,6 @@ Green Light's is thin — one line and a year — but it is the only description
 
 ## Watching, not yet actionable
 
-**Salon de Nabi is in the wrong place entirely, and this needs your decision rather than a fix.** The catalog lists it as upcoming on 2026-09-19. MyDramaList's record — matching on hangul, English title and all four cast names — says it **aired on 2026-08-01 in 2022**, sixteen episodes, Amazon Prime and JTBC. There is no 2026 version; the entry is simply four years out of date. I have not touched it, because correcting the date alone would park a 2022 show at the very front of the Discover feed, which is worse than leaving it. The real question is whether it should be in the upcoming feed at all, and that is yours to answer. Its episode count and poster, added last week, are correct for the real show.
-
 **Six dates where the two sources disagree.** Unchanged from last week. DramaWiki gives a specific day; MyDramaList gives only a month, and a different one. The catalog keeps DramaWiki's specific day in each case, because a day beats a month — but DramaWiki cannot currently be re-read to see whether it has since moved.
 
 | Entry | Catalog (DramaWiki, last read 2026-11-22) | MyDramaList says |
@@ -64,6 +62,10 @@ Green Light's is thin — one line and a year — but it is the only description
 
 - **Sixteen entries have no poster**, every one because MyDramaList still serves the grey "poster not released yet" placeholder. All 14 candidates offered this week were that placeholder and were rejected. These fill in as each show nears broadcast.
 - **Nightmare** (악몽, SBS) and **Green Light** (그린라이트, ENA) have no MyDramaList record at all; searching their hangul only finds unrelated older titles. Green Light at least now has its schedule and a cast addition from Soompi.
+
+### Decided on 2026-12-09
+
+- **Salon de Nabi was removed from the catalog.** It had been listed as upcoming on 2026-09-19, but its record — matching on hangul, English title and all four cast names — has it airing in 2022. The user's call was that a four-year-old show does not belong in a feed of upcoming dramas. Its entry and its poster row are gone; any watch history keyed to it lives in browser storage and was not touched.
 
 ### What the 2026-12-06 run changed
 
